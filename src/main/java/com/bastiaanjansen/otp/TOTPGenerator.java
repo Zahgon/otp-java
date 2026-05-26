@@ -1,7 +1,6 @@
 package com.bastiaanjansen.otp;
 
 import com.bastiaanjansen.otp.helpers.URIHelper;
-
 import java.net.URI;
 import java.net.URISyntaxException;
 import java.time.*;
@@ -11,12 +10,14 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.concurrent.TimeUnit;
 import java.util.function.Consumer;
-
 import static java.nio.charset.StandardCharsets.UTF_8;
 
 public final class TOTPGenerator {
+
     private static final String OTP_TYPE = "totp";
+
     private static final Duration DEFAULT_PERIOD = Duration.ofSeconds(30);
+
     private static final Clock DEFAULT_CLOCK = Clock.system(ZoneId.systemDefault());
 
     private final Duration period;
@@ -32,71 +33,39 @@ public final class TOTPGenerator {
     }
 
     public static TOTPGenerator fromURI(URI uri) throws URISyntaxException {
-        Map<String, String> query = URIHelper.queryItems(uri);
-
-        String secret = Optional.ofNullable(query.get(URIHelper.SECRET))
-                .orElseThrow(() -> new IllegalArgumentException("Secret query parameter must be set"));
-
-        Builder builder = new Builder(secret);
-
-        try {
-            Optional.ofNullable(query.get(URIHelper.PERIOD))
-                    .map(Long::parseLong)
-                    .map(Duration::ofSeconds)
-                    .ifPresent(builder::withPeriod);
-            Optional.ofNullable(query.get(URIHelper.DIGITS))
-                    .map(Integer::valueOf)
-                    .ifPresent(builder.hotpBuilder::withPasswordLength);
-            Optional.ofNullable(query.get(URIHelper.ALGORITHM))
-                    .map(String::toUpperCase)
-                    .map(HMACAlgorithm::valueOf)
-                    .ifPresent(builder.hotpBuilder::withAlgorithm);
-        } catch (Exception e) {
-            throw new URISyntaxException(uri.toString(), "URI could not be parsed");
-        }
-
-        return builder.build();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static TOTPGenerator withDefaultValues(final byte[] secret) {
-        return new TOTPGenerator.Builder(secret).build();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String now() throws IllegalStateException {
-        long counter = calculateCounter(clock, period);
-        return hotpGenerator.generate(counter);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String now(Clock clock) throws IllegalStateException {
-        long counter = calculateCounter(clock, period);
-        return hotpGenerator.generate(counter);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String at(final Instant instant) throws IllegalStateException {
-        return at(instant.getEpochSecond());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String at(final Date date) throws IllegalStateException {
-        long secondsSince1970 = TimeUnit.MILLISECONDS.toSeconds(date.getTime());
-        return at(secondsSince1970);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String at(final LocalDate date) throws IllegalStateException {
-        long secondsSince1970 = date.atStartOfDay(clock.getZone()).toEpochSecond();
-        return at(secondsSince1970);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String at(final long secondsPast1970) throws IllegalArgumentException {
-        if (!validateTime(secondsPast1970))
-            throw new IllegalArgumentException("Time must be above zero");
-
-        long counter = calculateCounter(secondsPast1970, period);
-        return hotpGenerator.generate(counter);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean verify(final String code) {
-        long counter = calculateCounter(clock, period);
-        return hotpGenerator.verify(code, counter);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -107,19 +76,15 @@ public final class TOTPGenerator {
      * @return a boolean, true if code is valid, otherwise false
      */
     public boolean verify(final String code, final int delayWindow) {
-        long counter = calculateCounter(clock, period);
-        return hotpGenerator.verify(code, counter, delayWindow);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public URI getURI(final String issuer) throws URISyntaxException {
-        return getURI(issuer, "");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public URI getURI(final String issuer, final String account) throws URISyntaxException {
-        Map<String, String> query = new HashMap<>();
-        query.put(URIHelper.PERIOD, String.valueOf(period.getSeconds()));
-
-        return hotpGenerator.getURI(OTP_TYPE, issuer, account, query);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -128,28 +93,27 @@ public final class TOTPGenerator {
      * @return a duration object with duration until next time window
      */
     public Duration durationUntilNextTimeWindow() {
-        return durationUntilNextTimeWindow(clock);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Duration durationUntilNextTimeWindow(Clock clock) {
-        long timeInterval = period.toMillis();
-        return Duration.ofMillis(timeInterval - clock.millis() % timeInterval);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Duration getPeriod() {
-        return period;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Clock getClock() {
-        return clock;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public HMACAlgorithm getAlgorithm() {
-        return hotpGenerator.getAlgorithm();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getPasswordLength() {
-        return hotpGenerator.getPasswordLength();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private long calculateCounter(final long secondsPast1970, final Duration period) {
@@ -196,23 +160,19 @@ public final class TOTPGenerator {
         }
 
         public Builder withHOTPGenerator(Consumer<HOTPGenerator.Builder> builder) {
-            builder.accept(hotpBuilder);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder withClock(Clock clock) {
-            this.clock = clock;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder withPeriod(Duration period) {
-            if (period.getSeconds() < 1) throw new IllegalArgumentException("Period must be at least 1 second");
-            this.period = period;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public TOTPGenerator build() {
-            return new TOTPGenerator(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

@@ -7,11 +7,7 @@ package com.bastiaanjansen.otp;
 public enum HMACAlgorithm {
 
     @Deprecated
-    SHA1("HmacSHA1"),
-    SHA224("HmacSHA224"),
-    SHA256("HmacSHA256"),
-    SHA384("HmacSHA384"),
-    SHA512("HmacSHA512");
+    SHA1("HmacSHA1"), SHA224("HmacSHA224"), SHA256("HmacSHA256"), SHA384("HmacSHA384"), SHA512("HmacSHA512");
 
     private final String name;
 
@@ -20,6 +16,6 @@ public enum HMACAlgorithm {
     }
 
     public String getHMACName() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }
